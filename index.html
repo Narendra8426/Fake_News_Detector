@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TruthLens - AI Fake News Detector</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-shield-alt"></i>
+            <span>TruthLens</span>
+        </div>
+        <div class="header-nav">
+            <a href="about.html" class="nav-link">About</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-content">
+            <h1 class="main-heading">Check if news is real or fake !</h1>
+            <!-- Main Input Section -->
+            <div class="input-card">
+            
+            <div class="input-type-selector">
+                <button class="type-btn active" data-type="text">
+                    <i class="fas fa-align-left"></i>
+                    Text
+                </button>
+                <button class="type-btn" data-type="url">
+                    <i class="fas fa-link"></i>
+                    URL
+                </button>
+                <button class="type-btn" data-type="video">
+                    <i class="fas fa-video"></i>
+                    Video
+                </button>
+            </div>
+            
+            <div class="input-container">
+                <textarea id="newsText" placeholder="Paste your news article, headline, or content here..."></textarea>
+                <input type="url" id="urlInput" class="hidden" placeholder="Enter article URL or news link...">
+                <input type="url" id="videoInput" class="hidden" placeholder="Enter video URL...">
+            </div>
+            
+            <button id="detectBtn" onclick="detectFakeNews()">
+                <i class="fas fa-search"></i>
+                <span id="btnText">Analyze</span>
+            </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 TruthLens - AI Fake News Detector</p>
+    </footer>
+
+    <!-- Result Modal -->
+    <div id="resultModal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Analysis Result</h3>
+                <button id="closeModal" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="result-icon" id="resultIcon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="result-status" id="resultStatus">Analyzing...</div>
+                <div class="confidence-meter">
+                    <div class="confidence-bar">
+                        <div class="confidence-fill" id="confidenceFill"></div>
+                    </div>
+                    <div class="confidence-value" id="confidenceValue">0%</div>
+                </div>
+                <div class="result-details" id="resultDetails">
+                    Demo result - Backend integration pending.
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button onclick="closeResult()">Close</button>
+                <button onclick="analyzeAnother()">Analyze Another</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
